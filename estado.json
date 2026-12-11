@@ -1,0 +1,12 @@
+{
+  "partido": {
+    "estado": "inactivo",
+    "torneo": "Circuito Tormenta",
+    "rival": "",
+    "inicio": "",
+    "horas": 3,
+    "canal": "circuitotormenta",
+    "resultado": ""
+  },
+  "novedades": []
+}

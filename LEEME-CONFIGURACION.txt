@@ -1,0 +1,39 @@
+CONFIGURACION ANTES DE PUBLICAR
+==========================
+Abre index.html con un editor de texto y busca el bloque "const CFG" (cerca del inicio del script).
+
+1) DATOS LEGALES (obligatorios en Espana)
+   titular, nif, domicilio y dominio. Mientras esten vacios, el aviso legal y la politica de privacidad
+   muestran el hueco resaltado en amarillo. Si el club es una asociacion o empresa, rellena tambien "registro".
+
+2) GOOGLE ANALYTICS 4
+   - En analytics.google.com crea una propiedad GA4 y un flujo de datos web con tu dominio.
+   - Copia el ID de medicion (G-XXXXXXXXXX) en CFG.ga4.
+   - La web no carga Google Analytics hasta que el visitante acepta las cookies de analitica (Consent Mode v2).
+   - Eventos propios que envia: clic_red_social (parametros: red = twitch/discord/x, ubicacion = cabecera/pie/comunidad/...,
+     enlace), clic_email y descarga_banner.
+   - En GA4 > Administrar > Definiciones personalizadas crea las dimensiones "red" y "ubicacion" (ambito: evento) para
+     verlas en los informes. Marca clic_red_social como "evento clave" si quieres medirlo como conversion.
+   - En Administrar > Recogida de datos > Conservacion de datos elige 2 meses (la politica admite hasta 14).
+   - No actives las senales de Google ni la personalizacion de anuncios: la web no las usa.
+
+3) GOOGLE SEARCH CONSOLE
+   Opcion A (recomendada si usas Cloudflare): verificacion por DNS (registro TXT) al anadir el dominio.
+   Opcion B: en index.html busca <meta name="google-site-verification" content=""> y pega entre las comillas el codigo
+   que te da Search Console (metodo "Etiqueta HTML"). Despues publica y pulsa "Verificar".
+   Cuando tengas dominio, crea un sitemap.xml con tu direccion y envialo en Search Console > Sitemaps.
+
+4) VISTA PREVIA AL COMPARTIR
+   En index.html sustituye las 4 veces que aparece TU-DOMINIO (canonical, og:url, og:image y twitter:image) por tu
+   direccion real, p. ej. banana-hooligans.pages.dev. Comprueba el resultado pegando el enlace en Discord.
+
+5) ACTUALIZAR PARTIDOS Y NOTICIAS
+   Edita estado.json directamente en GitHub (icono del lapiz > Commit changes). Cloudflare republica solo en ~1 minuto.
+   Puedes generar el contenido con admin.html abierto en tu navegador (no hace falta publicarlo).
+
+6) COMPRUEBA
+   - Al entrar por primera vez debe aparecer el aviso de cookies con tres botones del mismo peso: Aceptar, Rechazar, Configurar.
+   - Con "Rechazar", en la pestana Red del navegador no debe cargarse googletagmanager.com.
+   - En GA4 > Informes > Tiempo real deberias verte tras aceptar.
+
+NOTA: los textos legales son una base redactada para este tipo de web. Revisalos con un profesional antes de publicar.

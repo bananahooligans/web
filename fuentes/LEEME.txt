@@ -1,0 +1,1 @@
+Si tienes el archivo de la tipografia principal, guardalo aqui como principal.woff2 (o principal.ttf). La web lo usa automaticamente en titulares y numeros. Sin el archivo usa Barlow Condensed cursiva.
