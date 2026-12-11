@@ -6,7 +6,13 @@ Abre index.html con un editor de texto y busca el bloque "const CFG" (cerca del 
    titular, nif, domicilio y dominio. Mientras esten vacios, el aviso legal y la politica de privacidad
    muestran el hueco resaltado en amarillo. Si el club es una asociacion o empresa, rellena tambien "registro".
 
-2) GOOGLE ANALYTICS 4
+2) GOOGLE TAG MANAGER + GOOGLE ANALYTICS 4
+   La web ya trae tu contenedor GTM-NTG34H3L en CFG.gtm. NO pegues la etiqueta de Google en el head: la web la carga sola
+   y solo cuando el visitante acepta la analitica (pegarla a mano la dejaria activa sin consentimiento).
+   Dentro de Tag Manager: crea la etiqueta 'Google tag / GA4' con tu ID G-XXXXXXXXXX (activador: All Pages) y activa los
+   ajustes de consentimiento (analytics_storage). Para los clics crea un activador 'Evento personalizado' llamado
+   clic_red_social, variables de capa de datos 'red' y 'ubicacion' y una etiqueta de evento GA4 con esos parametros.
+   Si prefieres no usar Tag Manager: deja CFG.gtm vacio y pon tu ID en CFG.ga4.
    - En analytics.google.com crea una propiedad GA4 y un flujo de datos web con tu dominio.
    - Copia el ID de medicion (G-XXXXXXXXXX) en CFG.ga4.
    - La web no carga Google Analytics hasta que el visitante acepta las cookies de analitica (Consent Mode v2).

@@ -245,7 +245,8 @@ const CFG = {
   registro: "",      // registro (p. ej. de asociaciones), solo si procede
   dominio: "",       // p. ej. "bananahooligans.com"
   email: "bananahooligans@gmail.com",
-  ga4: "",           // ID de medición de Google Analytics 4: "G-XXXXXXXXXX"
+  gtm: "GTM-NTG34H3L", // contenedor de Google Tag Manager (se carga solo si el visitante acepta la analítica)
+  ga4: "",           // solo si NO usas Tag Manager: ID de medición de Google Analytics 4 "G-XXXXXXXXXX"
   actualizado: "11 de diciembre de 2026"
 };
 const CLUB = {
@@ -275,14 +276,16 @@ const CK_KEY='bh_consent_v1';let CONSENT=null,EXT_SESION=false,gaOn=false;
 (function(){try{const j=JSON.parse(localStorage.getItem(CK_KEY));if(j&&typeof j==='object'&&Date.now()-j.t<365*864e5)CONSENT=j}catch(_){}})();
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
 gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-const gaId=()=>/^G-[A-Z0-9]{4,}$/i.test(CFG.ga4||'')?CFG.ga4:'';
+const gaId=()=>/^G-[A-Z0-9]{4,}$/i.test(CFG.ga4||'')?CFG.ga4:'';const gtmId=()=>/^GTM-[A-Z0-9]{4,}$/i.test(CFG.gtm||'')?CFG.gtm:'';
 function borrarGa(){const n=location.hostname.split('.'),ds=['',location.hostname,'.'+location.hostname];if(n.length>2)ds.push('.'+n.slice(-2).join('.'));document.cookie.split(';').map(c=>c.split('=')[0].trim()).filter(c=>/^_ga(_|$)/.test(c)).forEach(c=>ds.forEach(d=>{document.cookie=c+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+(d?';domain='+d:'')}))}
-function aplicarConsent(){const on=!!(CONSENT&&CONSENT.analitica),id=gaId();if(!id)return;
-  if(on&&!gaOn){gaOn=true;const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id);document.head.append(sc);gtag('js',new Date());gtag('consent','update',{analytics_storage:'granted'});gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false})}
+function aplicarConsent(){const on=!!(CONSENT&&CONSENT.analitica),g=gtmId(),id=gaId();if(!g&&!id)return;
+  if(on&&!gaOn){gaOn=true;gtag('consent','update',{analytics_storage:'granted'});
+    if(g){dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(g);document.head.append(sc)}
+    else{const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id);document.head.append(sc);gtag('js',new Date());gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false})}}
   else if(gaOn&&!on){gtag('consent','update',{analytics_storage:'denied'});borrarGa()}}
 function guardarConsent(c){CONSENT={analitica:!!c.analitica,externo:!!c.externo,t:Date.now()};try{localStorage.setItem(CK_KEY,JSON.stringify(CONSENT))}catch(_){}aplicarConsent();ocultarCk();renderMatch()}
 const extOk=()=>EXT_SESION||!!(CONSENT&&CONSENT.externo);
-function track(n,p){if(gaOn&&CONSENT&&CONSENT.analitica)try{gtag('event',n,p)}catch(_){}}
+function track(n,p){if(gaOn&&CONSENT&&CONSENT.analitica)try{if(gtmId())dataLayer.push(Object.assign({event:n},p));else gtag('event',n,p)}catch(_){}}
 /* clics hacia Discord, Twitch y X (y correo) */
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;let u;try{u=new URL(a.href,location.href)}catch(_){return}
   const h=u.hostname.replace(/^www\./,''),red=/(^|\.)twitch\.tv$/.test(h)?'twitch':/(^|\.)(discord\.gg|discord\.com)$/.test(h)?'discord':/(^|\.)(x\.com|twitter\.com)$/.test(h)?'x':'',
@@ -298,7 +301,7 @@ function ckVista(modo){const b=$('ck');b.hidden=false;b.replaceChildren();
       op('ck-ext','Contenido externo (Twitch)','Permite cargar el reproductor de directos de Twitch dentro de la web.',!!t.externo));
     const r=el('div','row');r.style.marginTop='14px';const g=el('button','btn','Guardar selección');g.type='button';g.onclick=()=>guardarConsent({analitica:$('ck-ana').checked,externo:$('ck-ext').checked});
     const v=el('button','btn ghost','Volver');v.type='button';v.onclick=()=>ckVista('inicio');r.append(g,v);b.append(r)}
-  else{b.append(el('h2','','Tu privacidad'));const p=el('p');p.append('Usamos cookies técnicas y, solo si lo permites, cookies de analítica (Google Analytics 4) y contenido externo (Twitch). Más información en la ');const a=el('a','','política de cookies');a.href='#cookies';a.dataset.doc='cookies';p.append(a,'.');b.append(p);
+  else{b.append(el('h2','','Tu privacidad'));const p=el('p');p.append('Usamos cookies técnicas y, solo si lo permites, cookies de analítica (Google Analytics 4 mediante Google Tag Manager) y contenido externo (Twitch). Más información en la ');const a=el('a','','política de cookies');a.href='#cookies';a.dataset.doc='cookies';p.append(a,'.');b.append(p);
     const r=el('div','row'),mk=(t,c,f)=>{const x=el('button','btn'+(c?' ghost':''),t);x.type='button';x.onclick=f;return x};
     r.append(mk('Aceptar todas',0,()=>guardarConsent({analitica:true,externo:true})),mk('Rechazar',0,()=>guardarConsent({analitica:false,externo:false})),mk('Configurar',1,()=>ckVista('ajustes')));b.append(r)}}
 function ocultarCk(){$('ck').hidden=true}
@@ -334,12 +337,12 @@ const DOCS={
 <h3>2. Qué datos tratamos y para qué</h3>
 <ul>
 <li><strong>Consultas, patrocinio y candidaturas.</strong> Al pulsar un botón de contacto se abre tu programa de correo. Tratamos los datos que nos envíes (nombre, correo, mensaje y, en candidaturas, tu experiencia y disponibilidad) para responderte. <em>Base jurídica:</em> tu consentimiento y la aplicación de medidas precontractuales (art. 6.1.a y 6.1.b RGPD). <em>Conservación:</em> el tiempo necesario para atender la consulta y, en candidaturas, hasta 12 meses.</li>
-<li><strong>Analítica web (Google Analytics 4).</strong> Solo si la aceptas. Medimos páginas vistas, clics en enlaces (incluidos Discord, Twitch y X), tipo de dispositivo, país aproximado e identificadores de cookie propios de Google Analytics. <em>Base jurídica:</em> tu consentimiento (art. 6.1.a RGPD). <em>Conservación:</em> hasta 14 meses como máximo. Puedes retirarlo cuando quieras en «Configurar cookies».</li>
+<li><strong>Analítica web (Google Analytics 4 y Google Tag Manager).</strong> Solo si la aceptas. Medimos páginas vistas, clics en enlaces (incluidos Discord, Twitch y X), tipo de dispositivo, país aproximado e identificadores de cookie propios de Google Analytics. <em>Base jurídica:</em> tu consentimiento (art. 6.1.a RGPD). <em>Conservación:</em> hasta 14 meses como máximo. Puedes retirarlo cuando quieras en «Configurar cookies».</li>
 <li><strong>Contenido externo (Twitch).</strong> El reproductor de directos solo se carga si lo permites. Twitch puede tratar tus datos conforme a su propia política.</li>
 <li><strong>Generador de banner.</strong> El nick que escribes se procesa únicamente en tu navegador. No lo recibimos ni lo guardamos.</li>
 <li><strong>Datos técnicos.</strong> El proveedor de alojamiento puede registrar datos como la dirección IP y la fecha de acceso por motivos de seguridad y funcionamiento. Además, la web carga tipografías de Google Fonts, por lo que Google recibe tu dirección IP al cargarlas. <em>Base jurídica:</em> interés legítimo en el funcionamiento y la seguridad del sitio (art. 6.1.f RGPD).</li></ul>
 <h3>3. Destinatarios y transferencias internacionales</h3>
-<p>No cedemos tus datos a terceros salvo obligación legal. Utilizamos proveedores que actúan por cuenta del responsable o por su cuenta: Google (analítica y tipografías), Twitch (reproductor, si lo permites) y el proveedor de alojamiento. Cuando haya transferencias a países fuera del Espacio Económico Europeo, como Estados Unidos, se apoyan en el Marco de Privacidad de Datos UE-EE. UU. o en cláusulas contractuales tipo. Los enlaces a Discord, Twitch y X te llevan a servicios de terceros con sus propias políticas.</p>
+<p>No cedemos tus datos a terceros salvo obligación legal. Utilizamos proveedores que actúan por cuenta del responsable o por su cuenta: Google (analítica, gestor de etiquetas y tipografías), Twitch (reproductor, si lo permites) y el proveedor de alojamiento. Cuando haya transferencias a países fuera del Espacio Económico Europeo, como Estados Unidos, se apoyan en el Marco de Privacidad de Datos UE-EE. UU. o en cláusulas contractuales tipo. Los enlaces a Discord, Twitch y X te llevan a servicios de terceros con sus propias políticas.</p>
 <h3>4. Tus derechos</h3>
 <p>Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad, y retirar tu consentimiento en cualquier momento, escribiendo a ${F(CFG.email,'correo')} e indicando el derecho que ejerces. Si consideras que no hemos atendido tus derechos, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>).</p>
 <h3>5. Menores</h3>
