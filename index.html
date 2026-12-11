@@ -158,7 +158,7 @@ dialog.doc{inset:0;margin:auto;height:auto;max-height:90vh;width:min(800px,94vw)
 .ck .sw{flex:none;position:relative;width:46px;height:26px;margin-top:2px}.ck .sw input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}.ck .sw i{position:absolute;inset:0;background:#333;border:1px solid var(--grey);border-radius:26px;transition:.2s}.ck .sw i::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#bbb;transition:.2s}.ck .sw input:checked+i{background:rgba(245,210,27,.25);border-color:var(--y)}.ck .sw input:checked+i::after{left:23px;background:var(--y)}.ck .sw input:disabled{cursor:not-allowed}.ck .sw input:disabled+i{opacity:.55}.ck .sw input:focus-visible+i{outline:2px solid var(--y);outline-offset:2px}
 .ph{margin:0;padding:26px;border:1px dashed var(--grey);background:#0b0b0b;text-align:center}.ph p{margin:0 0 14px;color:var(--soft);font-size:15px}.ph .btns{justify-content:center}
 @media(max-width:560px){.ck{padding:16px}.doc .dh,.doc .db{padding-inline:16px}}
-@media(min-width:700px){#ultima-hora,#club,#equipo{min-height:clamp(560px,50vw,900px)}.hero{min-height:max(min(88vh,800px),min(48vw,820px))}}
+@media(min-width:700px){#ultima-hora,#club,#equipo{min-height:clamp(560px,50vw,900px)}.hero{min-height:max(min(88vh,800px),min(48vw,1000px));background-position:right 60%}}
 .role img{width:18px;height:18px;flex:none;display:block}
 </style>
 </head>
@@ -393,8 +393,15 @@ function vacancy(p){const t=el('p','nick','¿Juegas de '+p.rol.toLowerCase()+'? 
 function openSheet(p){const h=el('h3','',p.nick);h.id='pname';
   $('detail').replaceChildren(photo(p),rolEl(p),h,el('p','nick',p.nombre||'Posición abierta'),...(p.nombre?[...links(p.redes),...list('Últimos equipos',p.equipos),...list('Palmarés',p.palmares)]:vacancy(p)));
   $('drawer').showModal();$('drawer').scrollTop=0}
-CLUB.jugadores.forEach(p=>{const b=el('button','player');b.type='button';const m=el('span','pmeta');
-  m.append(rolEl(p),el('b','',p.nick));b.append(photo(p),m);b.onclick=()=>openSheet(p);$('players').append(b)});
+function okFoto(f){return typeof f==='string'&&(/^img\/[\w.\-\/]+$/.test(f)||/^https:\/\//.test(f))}
+function jugadoresActuales(){const base=CLUB.jugadores.map(p=>Object.assign({},p));const ex=Array.isArray(ESTADO.jugadores)?ESTADO.jugadores:[];
+  return base.map(p=>{const e=ex.find(x=>x&&String(x.rol).toLowerCase()===p.rol.toLowerCase());if(!e)return p;
+    const nombre=String(e.nombre||'').trim(),nick=String(e.nick||'').trim();
+    if(!nick&&!nombre)return p;
+    return Object.assign(p,{nick:nick||nombre,nombre:nombre||nick,foto:okFoto(e.foto)?e.foto:'',redes:Array.isArray(e.redes)?e.redes:[],equipos:Array.isArray(e.equipos)?e.equipos.map(String).filter(Boolean):[],palmares:Array.isArray(e.palmares)?e.palmares.map(String).filter(Boolean):[]})})}
+function renderPlayers(){const w=$('players');w.replaceChildren();jugadoresActuales().forEach(p=>{const b=el('button','player');b.type='button';const m=el('span','pmeta');
+  m.append(rolEl(p),el('b','',p.nick));b.append(photo(p),m);b.onclick=()=>openSheet(p);w.append(b)})}
+renderPlayers();
 $('close').onclick=()=>$('drawer').close();
 $('drawer').onclick=e=>{if(e.target===$('drawer'))$('drawer').close()};
 
@@ -447,7 +454,7 @@ function renderNews(){const p=getP(),items=[];
   box.replaceChildren(...top.map(n=>{const cat=catOf(n),c=el('article','card'),cv=el('div','cover');
     if(okImg(n.imagen)){const i=el('img');i.src=n.imagen;i.alt='';i.loading='lazy';cv.append(i)}else cv.innerHTML=COVERS[cat];
     const b=el('div','cbody'),m=el('div','meta');m.append(el('span','kind',CATS[cat]),el('span','',fmtDay(n.fecha)));b.append(m,el('h3','',n.titulo));if(n.texto)b.append(el('p','',n.texto));c.append(cv,b);return c}))}
-function renderAll(){renderMatch();renderChip();renderNews()}
+function renderAll(){renderMatch();renderChip();renderNews();renderPlayers()}
 async function loadEstado(){try{const r=await fetch('estado.json',{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&typeof j==='object'){ESTADO=j}}}catch(_){}renderAll()}
 if(DOCS[location.hash.slice(1)])abrirDoc(location.hash.slice(1),true);if(CONSENT)aplicarConsent();else ckVista('inicio');
 renderAll();loadEstado();setInterval(loadEstado,60000);setInterval(renderMatch,1000);

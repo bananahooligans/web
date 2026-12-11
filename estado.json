@@ -1,12 +1,59 @@
 {
   "partido": {
     "estado": "inactivo",
-    "torneo": "Por determinar",
+    "torneo": "Circuito Tormenta",
     "rival": "",
     "inicio": "",
     "horas": 3,
     "canal": "circuitotormenta",
     "resultado": ""
   },
-  "novedades": []
+  "novedades": [],
+  "jugadores": [
+    {
+      "rol": "Top",
+      "nick": "",
+      "nombre": "",
+      "foto": "",
+      "redes": [],
+      "equipos": [],
+      "palmares": []
+    },
+    {
+      "rol": "Jungla",
+      "nick": "",
+      "nombre": "",
+      "foto": "",
+      "redes": [],
+      "equipos": [],
+      "palmares": []
+    },
+    {
+      "rol": "Mid",
+      "nick": "",
+      "nombre": "",
+      "foto": "",
+      "redes": [],
+      "equipos": [],
+      "palmares": []
+    },
+    {
+      "rol": "ADC",
+      "nick": "",
+      "nombre": "",
+      "foto": "",
+      "redes": [],
+      "equipos": [],
+      "palmares": []
+    },
+    {
+      "rol": "Support",
+      "nick": "",
+      "nombre": "",
+      "foto": "",
+      "redes": [],
+      "equipos": [],
+      "palmares": []
+    }
+  ]
 }
