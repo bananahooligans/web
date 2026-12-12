@@ -459,7 +459,7 @@ function renderNews(){const p=getP(),items=[];
   if(!top.length){const e=el('div','empty');e.append(el('h3','','Estamos preparando algo grande'),el('p','','Aquí compartiremos cada paso del nuevo capítulo de Banana Hooligans.'));box.replaceChildren(e);return}
   box.className='news';
   box.replaceChildren(...top.map(n=>{const cat=catOf(n),c=el('article','card'),cv=el('div','cover');
-    if(okImg(n.imagen)){const i=el('img');i.src=n.imagen;i.alt='';i.loading='lazy';cv.append(i)}else cv.innerHTML=COVERS[cat];
+    if(okImg(n.imagen)){const i=el('img');i.referrerPolicy='no-referrer';i.alt='';i.loading='lazy';i.onerror=()=>{i.remove();cv.innerHTML=COVERS[cat]};i.src=n.imagen;cv.append(i)}else cv.innerHTML=COVERS[cat];
     const b=el('div','cbody'),m=el('div','meta');m.append(el('span','kind',CATS[cat]),el('span','',fmtDay(n.fecha)));b.append(m,el('h3','',n.titulo));if(n.texto)b.append(el('p','',n.texto));c.append(cv,b);return c}))}
 function renderAll(){renderMatch();renderChip();renderNews();renderPlayers()}
 async function loadEstado(){try{const r=await fetch('estado.json',{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&typeof j==='object'){ESTADO=j}}}catch(_){}renderAll()}
