@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Cuando tengas dominio, anade aqui la linea:
-# Sitemap: https://TU-DOMINIO/sitemap.xml
+Sitemap: https://web.bananahooligans.workers.dev/sitemap.xml
