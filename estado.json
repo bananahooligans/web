@@ -17,18 +17,18 @@
       "imagen": "https://pbs.twimg.com/profile_banners/1318511203560415233/1796750034/1500x500"
     },
     {
-      "categoria": "club",
+      "categoria": "competicion",
       "titulo": "BUSCAMOS JUGADORES",
-      "fecha": "",
+      "fecha": "2026-12-12",
       "texto": "Abrimos las pruebas para formar nuestra nueva plantilla de League of Legends. ¿Tienes lo que hace falta?",
-      "imagen": "https://x.com/BananaHooligans/status/1451656747244982280/photo/1"
+      "imagen": "img/owen.jpg"
     },
     {
-      "categoria": "club",
+      "categoria": "comunidad",
       "titulo": "ALGO MÁS QUE UN EQUIPO",
-      "fecha": "",
+      "fecha": "2026-12-12",
       "texto": "Queremos construir una comunidad alrededor de Banana Hooligans. La Grieta también necesita Hooligans.",
-      "imagen": "https://x.com/BananaHooligans/status/1441495649401257986/photo/1"
+      "imagen": "img/mario.jpg"
     }
   ],
   "jugadores": [
