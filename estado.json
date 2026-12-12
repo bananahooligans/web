@@ -8,7 +8,22 @@
     "canal": "circuitotormenta",
     "resultado": ""
   },
-  "novedades": [],
+  "novedades": [
+    {
+      "categoria": "club",
+      "titulo": "Banana Hooligans vuelve a la Grieta: mismos colores, nuevo capítulo",
+      "fecha": "2026-12-12",
+      "texto": "No hemos venido a recordar viejas partidas. Hemos vuelto para escribir una nueva historia.\n\nBanana Hooligans inicia una nueva etapa en los esports. Después de nuestra primera aventura competitiva en Wild Rift, volvemos con las mismas ganas de hacer ruido, pero con un nuevo escenario: League of Legends.\n\nNo empezamos de cero. Traemos una identidad, una historia y una forma muy nuestra de entender los esports. Sabemos de dónde venimos, pero lo que realmente importa es hacia dónde queremos llegar.\n\nEsta nueva etapa nace con una idea clara: construir un proyecto competitivo desde sus cimientos. Queremos formar una plantilla comprometida, desarrollar una comunidad activa y trabajar para ganarnos nuestro sitio en la escena competitiva.\n\nNo prometemos victorias antes de jugar. No vamos a vender humo ni a disfrazar nuestras ambiciones. Queremos crecer, competir y demostrar de lo que somos capaces.\n\nLa Grieta vuelve a tener sitio para los Hooligans.\n\nMismas bananas. Nuevo capítulo.",
+      "imagen": ""
+    },
+    {
+      "categoria": "club",
+      "titulo": "Más que un equipo",
+      "fecha": "",
+      "texto": "Estamos construyendo algo más grande que un equipo\n\nLos partidos se juegan en la Grieta. La identidad se construye en comunidad.\n\nBanana Hooligans no quiere ser solamente cinco jugadores compartiendo una pantalla.\n\nQueremos construir un espacio en el que los aficionados a los esports puedan encontrarse, jugar, compartir experiencias y formar parte de un proyecto con personalidad propia.\n\nPor eso, esta nueva etapa no se limita a crear una plantilla competitiva. Estamos trabajando para desarrollar una comunidad alrededor del club, con Discord como punto de encuentro y nuestras redes sociales como escaparate de todo lo que está por venir.\n\n¿Qué queremos construir?\n\nUna comunidad activa: partidas, conversaciones, compañeros y nuevos Hooligans.\n\nContenido propio: noticias, clips, publicaciones y retransmisiones.\n\nActividad competitiva: seguimiento de la plantilla, entrenamientos y torneos.\n\nColaboraciones: oportunidades para conectar con marcas y proyectos que compartan nuestra visión.\n\nQueremos que los jugadores tengan un equipo al que representar y que la comunidad tenga un club al que sentir como suyo.\n\nEsto acaba de empezar. Habrá mucho trabajo, muchas partidas y, seguramente, algún que otro desastre digno de recordar.\n\nPero una cosa está clara: no hemos vuelto para pasar desapercibidos.\n\nÚnete a la comunidad. Haz ruido con nosotros.\n\nhttps://discord.gg/fxE2nc5",
+      "imagen": ""
+    }
+  ],
   "jugadores": [
     {
       "rol": "Top",
