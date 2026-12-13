@@ -32,7 +32,7 @@
     }
   ],
   "jugadores": [
-   {
+    {
       "rol": "Top",
       "nick": "",
       "nombre": "",
@@ -73,7 +73,16 @@
       "nick": "Sagar",
       "nombre": "",
       "foto": "img/sagar.webp",
-      "redes": [],
+      "redes": [
+        {
+          "nombre": "",
+          "url": "OPGG: https://op.gg/lol/summoners/euw/Sagar-SUPP"
+        },
+        {
+          "nombre": "",
+          "url": "X: https://x.com/sagarsito"
+        }
+      ],
       "equipos": [],
       "palmares": []
     }
