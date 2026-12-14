@@ -8,29 +8,7 @@
     "canal": "circuitotormenta",
     "resultado": ""
   },
-  "novedades": [
-    {
-      "categoria": "club",
-      "titulo": "EL REGRESO",
-      "fecha": "2026-12-12",
-      "texto": "Banana Hooligans vuelve a la Grieta. Nueva etapa, misma identidad y un objetivo: volver a competir.",
-      "imagen": "https://pbs.twimg.com/profile_banners/1318511203560415233/1796750034/1500x500"
-    },
-    {
-      "categoria": "competicion",
-      "titulo": "BUSCAMOS JUGADORES",
-      "fecha": "2026-12-12",
-      "texto": "Abrimos las pruebas para formar nuestra nueva plantilla de League of Legends. ¿Tienes lo que hace falta?",
-      "imagen": "img/mvp.jpg"
-    },
-    {
-      "categoria": "comunidad",
-      "titulo": "ALGO MÁS QUE UN EQUIPO",
-      "fecha": "2026-12-12",
-      "texto": "Queremos construir una comunidad alrededor de Banana Hooligans. La Grieta también necesita Hooligans.",
-      "imagen": "img/mario.jpg"
-    }
-  ],
+  "novedades": [],
   "jugadores": [
     {
       "rol": "Top",
@@ -70,19 +48,10 @@
     },
     {
       "rol": "Support",
-      "nick": "Sagar",
+      "nick": "",
       "nombre": "",
-      "foto": "img/sagar.webp",
-      "redes": [
-        {
-          "nombre": "",
-          "url": "https://op.gg/lol/summoners/euw/Sagar-SUPP"
-        },
-        {
-          "nombre": "",
-          "url": "https://x.com/sagarsito"
-        }
-      ],
+      "foto": "",
+      "redes": [],
       "equipos": [],
       "palmares": []
     }
