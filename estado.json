@@ -34,10 +34,19 @@
   "jugadores": [
     {
       "rol": "Top",
-      "nick": "",
+      "nick": "B3doya",
       "nombre": "",
-      "foto": "",
-      "redes": [],
+      "foto": "img/b3doyawebp",
+      "redes": [
+        {
+          "nombre": "",
+          "url": "https://op.gg/es/lol/summoners/euw/B3DOYA-1402A"
+        },
+        {
+          "nombre": "",
+          "url": "https://x.com/madh1402"
+        }
+      ],
       "equipos": [],
       "palmares": []
     },
