@@ -14,7 +14,7 @@
 <meta property="og:description" content="Mismas bananas. Nuevo capítulo. Sigue el regreso de Banana Hooligans a la Grieta.">
 <meta property="og:url" content="https://bananahooligans.com/"><meta property="og:image" content="https://bananahooligans.com/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://bananahooligans.com/img/og.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Banana Hooligans","url":"https://bananahooligans.com/","logo":"https://bananahooligans.com/img/icon-512.png","description":"Club de e-sports de League of Legends.","email":"bananahooligans@gmail.com","sameAs":["https://www.twitch.tv/bananahooligans","https://x.com/BananaHooligans","https://discord.gg/fxE2nc5"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Banana Hooligans","url":"https://bananahooligans.com/","logo":"https://bananahooligans.com/img/icon-512.png","description":"Club de e-sports de League of Legends.","email":"hola@bananahooligans.com","sameAs":["https://www.twitch.tv/bananahooligans","https://x.com/BananaHooligans","https://discord.gg/fxE2nc5"]}</script>
 <!-- Google Search Console: pega aquí el código de verificación en content="" (Método: etiqueta HTML) -->
 <meta name="google-site-verification" content="">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:ital,wght@1,600;1,700;1,800&display=swap">
@@ -276,14 +276,14 @@ const CFG = {
   domicilio: "",     // dirección postal completa
   registro: "",      // registro (p. ej. de asociaciones), solo si procede
   dominio: "",       // p. ej. "bananahooligans.com"
-  email: "bananahooligans@gmail.com",
+  email: "hola@bananahooligans.com",
   gtm: "",           // contenedor de Google Tag Manager (GTM-NTG34H3L); si lo pones, ga4 se ignora y debes configurar GA4 dentro de GTM
   ga4: "G-TRJPBTJMNL", // ID de medición de Google Analytics 4 (se carga solo si el visitante acepta la analítica)
   actualizado: "11 de diciembre de 2026"
 };
 const CLUB = {
   formulario:"https://forms.gle/2R9WWnVL2ZjhSwuK6",
-  email: "bananahooligans@gmail.com",
+  email: "hola@bananahooligans.com",
   discord: "https://discord.gg/fxE2nc5",                         // enlace de invitación, p. ej. "https://discord.gg/xxxx"
   fondoPartido: "img/fondo-partido.webp", // imagen de fondo de «Próximo desafío»
   // url: enlace de cada red. icono: twitch, discord o x (ya incluidos)
@@ -438,16 +438,18 @@ function redes(a){const v=(a||[]).filter(r=>r&&okUrl(r.url));if(!v.length)return
 function equiposBl(a){if(!a||!a.length)return [];const d=el('div','tags');a.forEach(x=>d.append(el('span','',x)));return [el('h4','','Últimos equipos'),d]}
 function palmaresBl(a){if(!a||!a.length)return [];const u=el('ul','pal');a.forEach(x=>u.append(el('li','',x)));return [el('h4','','Palmarés'),u]}
 function openSheet(p){const h=el('h3','',p.nick);h.id='pname';
+  if(p.reservado){h.textContent='Muy pronto';$('detail').replaceChildren(photo(p),rolEl(p),h,el('p','nick','Muy pronto presentaremos a quien ocupará esta posición.'));$('drawer').showModal();$('drawer').scrollTop=0;return}
   $('detail').replaceChildren(photo(p),rolEl(p),h,el('p','nick',p.nombre||'Posición abierta'),...(p.nombre?[...redes(p.redes),...equiposBl(p.equipos),...palmaresBl(p.palmares)]:vacancy(p)));
   $('drawer').showModal();$('drawer').scrollTop=0}
 function okFoto(f){return typeof f==='string'&&(/^img\/[\w.\-\/]+$/.test(f)||/^https:\/\//.test(f))}
 function jugadoresActuales(){const base=CLUB.jugadores.map(p=>Object.assign({},p));const ex=Array.isArray(ESTADO.jugadores)?ESTADO.jugadores:[];
-  return base.map(p=>{const e=ex.find(x=>x&&String(x.rol).toLowerCase()===p.rol.toLowerCase());if(!e)return p;
+  const res=Array.isArray(ESTADO.reservados)?ESTADO.reservados.map(x=>String(x).toLowerCase()):[];
+  return base.map(p=>{const e=ex.find(x=>x&&String(x.rol).toLowerCase()===p.rol.toLowerCase());if(!e){if(res.includes(p.rol.toLowerCase()))p.reservado=true;return p}
     const nombre=String(e.nombre||'').trim(),nick=String(e.nick||'').trim();
     if(!nick&&!nombre)return p;
     return Object.assign(p,{nick:nick||nombre,nombre:nombre||nick,foto:okFoto(e.foto)?e.foto:'',redes:Array.isArray(e.redes)?e.redes:[],equipos:Array.isArray(e.equipos)?e.equipos.map(String).filter(Boolean):[],palmares:Array.isArray(e.palmares)?e.palmares.map(String).filter(Boolean):[]})})}
 function renderPlayers(){const w=$('players');w.replaceChildren();jugadoresActuales().forEach(p=>{const b=el('button','player');b.type='button';const m=el('span','pmeta');
-  m.append(rolEl(p),el('b','',p.nick));b.append(photo(p),m);b.onclick=()=>openSheet(p);w.append(b)});if(typeof marcar==='function')marcar()}
+  m.append(rolEl(p),el('b','',p.reservado?'Muy pronto':p.nick));b.append(photo(p),m);b.onclick=()=>openSheet(p);w.append(b)});if(typeof marcar==='function')marcar()}
 renderPlayers();
 function marcar(){const w=$('players');if(!matchMedia('(max-width:699px)').matches){[...w.children].forEach(b=>b.classList.remove('on'));return}
  const c=w.getBoundingClientRect(),mid=c.left+c.width/2;let best=0,bd=1e9;[...w.children].forEach((b,i)=>{const r=b.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-mid);if(d<bd){bd=d;best=i}});
