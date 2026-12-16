@@ -31,69 +31,11 @@
       "imagen": "img/mario.jpg"
     }
   ],
-  "jugadores": [
-    {
-      "rol": "Top",
-      "nick": "B3doya",
-      "nombre": "",
-      "foto": "img/b3doya.webp",
-      "redes": [
-        {
-          "nombre": "",
-          "url": "https://op.gg/es/lol/summoners/euw/B3DOYA-1402A"
-        },
-        {
-          "nombre": "",
-          "url": "https://x.com/madh1402"
-        }
-      ],
-      "equipos": [],
-      "palmares": []
-    },
-    {
-      "rol": "Jungla",
-      "nick": "",
-      "nombre": "",
-      "foto": "",
-      "redes": [],
-      "equipos": [],
-      "palmares": []
-    },
-    {
-      "rol": "Mid",
-      "nick": "",
-      "nombre": "",
-      "foto": "",
-      "redes": [],
-      "equipos": [],
-      "palmares": []
-    },
-    {
-      "rol": "ADC",
-      "nick": "",
-      "nombre": "",
-      "foto": "",
-      "redes": [],
-      "equipos": [],
-      "palmares": []
-    },
-    {
-      "rol": "Support",
-      "nick": "Sagar",
-      "nombre": "",
-      "foto": "img/sagar.webp",
-      "redes": [
-        {
-          "nombre": "",
-          "url": "https://op.gg/lol/summoners/euw/Sagar-SUPP"
-        },
-        {
-          "nombre": "",
-          "url": "https://x.com/sagarsito"
-        }
-      ],
-      "equipos": [],
-      "palmares": []
-    }
+  "mostrarJugadores": false,
+  "reservados": [
+    "Top",
+    "Mid",
+    "ADC",
+    "Support"
   ]
 }
