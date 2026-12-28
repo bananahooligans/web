@@ -11,7 +11,14 @@
   "novedades": [
     {
       "categoria": "club",
-      "titulo": "EL REGRESO",
+      "titulo": "NUESTRA PIEL",
+      "fecha": "2026-12-28",
+      "texto": "La camiseta, como el sentimiento, se lleva en la piel. Esta es la nuestra.",
+      "imagen": "img/pielweb.webp"
+    },
+    {
+      "categoria": "club",
+      "titulo": "BUSCAMOS JUGADORES",
       "fecha": "2026-12-12",
       "texto": "Banana Hooligans vuelve a la Grieta. Nueva etapa, misma identidad y un objetivo: volver a competir.",
       "imagen": "img/hemosvuelto.jpeg"
