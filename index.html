@@ -804,7 +804,7 @@ const COVERS={
  comunidad:'<svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+BG+'<path class="ln fl" d="M118 36h58a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8h-34l-16 14V76h-8a8 8 0 0 1-8-8V44a8 8 0 0 1 8-8z"/><path class="ln" d="M196 62h22a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8h-6v12l-14-12h-2a8 8 0 0 1-8-8V70a8 8 0 0 1 8-8z"/><circle cx="136" cy="56" r="2.5" fill="#F5D21B"/><circle cx="151" cy="56" r="2.5" fill="#F5D21B"/><circle cx="166" cy="56" r="2.5" fill="#F5D21B"/></svg>'};
 const catOf=n=>{const k=String(n.categoria||n.tipo||'').toLowerCase();return /compet|result|calend|clasif/.test(k)?'competicion':/comun|event|activ/.test(k)?'comunidad':'club'};
 const fmtDay=f=>{const t=Date.parse(f);return isNaN(t)?(f||''):new Date(t).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric',timeZone:/^\d{4}-\d{2}-\d{2}$/.test(f)?'UTC':TZ})};
-const okImg=u=>/^(https?:\/\/|img\/)/i.test(u||'');
+const okImg=u=>/^(https?:\/\/|img\/|data:image\/(png|webp|jpeg);base64,)/i.test(u||'');
 const slugOf=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'noticia';
 let NEWS_ITEMS=[],NEWS_CAT='todas',NEWS_KEY='',READ=-1,READ_FOCUS=null;
 const baseUrl=()=>CFG.dominio?'https://'+CFG.dominio+'/':location.origin+location.pathname;
