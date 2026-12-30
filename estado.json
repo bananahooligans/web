@@ -8,6 +8,7 @@
     "canal": "circuitotormenta",
     "resultado": ""
   },
+  "resultados": [],
   "novedades": [
     {
       "categoria": "club",
@@ -36,6 +37,40 @@
       "fecha": "2026-12-12",
       "texto": "Queremos construir una comunidad alrededor de Banana Hooligans. La Grieta también necesita Hooligans.",
       "imagen": "img/mario.jpg"
+    }
+  ],
+  "hitos": [
+    {
+      "ano": "2026",
+      "titulo": "El regreso",
+      "texto": ""
+    },
+    {
+      "ano": "2022-2026",
+      "titulo": "Periodo de inactividad competitiva",
+      "texto": ""
+    },
+    {
+      "ano": "2021",
+      "titulo": "Primera etapa competitiva en Wild Rift",
+      "texto": ""
+    },
+    {
+      "ano": "2020",
+      "titulo": "Fundación de Banana Hooligans",
+      "texto": ""
+    }
+  ],
+  "cifras": [],
+  "creadores": [
+    {
+      "nombre": "blacksmooorf",
+      "twitch": "",
+      "seguidores": "1170",
+      "plataformas": [
+        "Twitch"
+      ],
+      "avatar": "data:image/webp;base64,UklGRqYFAABXRUJQVlA4WAoAAAAgAAAARQAARQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDgguAMAAPAUAJ0BKkYARgA+USKNRCOiIReqrYg4BQSzAF2Z3KST3v8dvZ8uj+R4Qq3e288wH62fqr2UPQA/sfUcehB+wHpteyb+337Qe0e8kHi1Y1pHzv+PdUa//xRNP+hlxEOjZpIeo/6Rsvt/JJ/j+PyFGsCWqlBUXmT4aaeTFwVJcn51SYPPINyWXTJUJn7e4To5OVqk+CX4LLzTwvngYuRxiptsXgemDzhIYbUFEGjnDGGAAP75wNBZbytjYr/TCjTlzH51TWbmP+fh7r6Dv/57R4IFrv+DQXUvy4twfc1D3egUpnArO6KyTekylmrHG2UMvpbg+7Kg1jzr6eqNn1r/5TZvSPqzjq4HnRr8/ZYFyQFy03BfSXsLEGR6ek60Lmf4bqN88acnHcgIGGtfZ/La47jyWG4rfmicw59idm2PsWQU0tabCroQT64vpYD7+1/XB0LnX+czYQMfiNjnUF49EXIW3rrTY6tK+rLf+6iDYQNg/fj4r8oYSAS5yPFcDu6Y7Y4TIjPzIHvaddyFYNAIUmgv24wRnbAoywJDdOuKrkjFpwOS1bTmRvIVHvU9uIxm7yjZrmfBIkJAGAxO1HELgJsvOhJ9LQWiTAjVR1BLD31qah18z1rMCcHkz4fUnOF1QDzxKnGn9WsKT9ipqb/nVz82nVuKkuNkhHHi/Sl/Dc0kgjK3me/D4IDmYn67wRWWHQGM0j6XY2Exwb9vaJPMCHKpvpgRXDRdut5Z9+N4le8eh4d2cVTFWj28lzox4oSI1vW2anQruDNrPybZGTWcGmm5kR8dahfjEwIw50mClNz10OibEpspCDUmqc3w9ReyLFLzWNMfqbZBzQGI5NWeN7+4WGAAL+n6g7P7uKLby+LRLNL4zG/50ISkoMnQl0c/er07jYH8K+NlpX77YWhlvGn1h0x2K3FwenZD+TO0UGUZs89MkWaltD9hPP+b2sJFCAf5HGHfbepWK1opJ+D5KORQFWGrH2Rq9SZY4b+25657ZNMmCNeX3wMNGBGrwhOvqm6csJI/kFc0S2QkjPDuygUlL5o15HYYoOtXpxlTaK1T2GyUvCZuB36fizFxedCml8KaL2DbmPO0rSHeQOCd1bFh16mytUSswvKR7SIPZSbAvSDxD3+b9i+91C9Rd7+oAPdyO1C9EAEaEPafhKu2Jemtekxzm4hYuGzBPPXp5twEjB/ns848m1ZDInzHWdI94358UWxWIJnzMWT/hMv00+ECbfPItCHqdX001djhjPnQaLfVwAAAAAA="
     }
   ],
   "mostrarJugadores": false,
