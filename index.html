@@ -917,17 +917,22 @@ function sendVisita(){const b=PULSO();if(!b||!canEmbed())return;if(!CFG.radarSin
   try{if(sessionStorage.getItem('bh_v'))return;sessionStorage.setItem('bh_v','1')}catch(_){}try{fetch(b+'/v',{method:'POST',keepalive:true})}catch(_){}}
 const DEMO_CR=[['Creador Uno','creadoruno','14,4 K',['Twitch','Kick']],['Creador Dos','creadordos','11,6 K',['Twitch']],['Creador Tres','creadortres','10,2 K',['Twitch','YouTube']],['Creador Cuatro','creadorcuatro','7,4 K',['Twitch']]].map(c=>({nombre:c[0],twitch:c[1],seguidores:c[2],plataformas:c[3]}));
 function creadores(){const b=Array.isArray(ESTADO.creadores)?ESTADO.creadores:(!canEmbed()?DEMO_CR:[]);
-  return b.filter(c=>c&&c.nombre).slice(0,12).map(c=>({nombre:String(c.nombre),twitch:String(c.twitch||'').toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0,25),seguidores:c.seguidores?String(c.seguidores):'',plataformas:Array.isArray(c.plataformas)&&c.plataformas.length?c.plataformas.map(String).slice(0,3):['Twitch'],avatar:okImg(c.avatar)?c.avatar:''}))}
+  return b.filter(c=>c&&c.nombre).slice(0,12).map(c=>({nombre:String(c.nombre),twitch:String(c.twitch||'').toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0,25),seguidores:c.seguidores?String(c.seguidores):'',plataformas:Array.isArray(c.plataformas)&&c.plataformas.length?c.plataformas.map(String).slice(0,3):['Twitch'],avatar:okImg(c.avatar)?c.avatar:'',youtube:/^(@?[A-Za-z0-9._-]{3,40}|UC[A-Za-z0-9_-]{22})$/.test(String(c.youtube||'').trim())?String(c.youtube).trim():'',kick:/^[A-Za-z0-9_-]{3,25}$/.test(String(c.kick||'').trim())?String(c.kick).trim():''}))}
+let CRE_INFO={},CIV=0;
+const fmtSeg=n=>n>=1e6?(n/1e6).toFixed(1).replace('.',',')+' M':n>=1e3?(n/1e3).toFixed(1).replace('.',',')+' K':String(n);
+function creInfo(c){const L=[(CRE_INFO.tw||{})[c.twitch],(CRE_INFO.yt||{})[c.youtube],(CRE_INFO.kk||{})[c.kick]].filter(Boolean),n=L.map(x=>x.s).filter(v=>typeof v==='number');return{av:(L.find(x=>x.a)||{}).a||'',seg:n.length?n.reduce((a,b)=>a+b,0):null}}
+async function pulsoInfo(){const L=creadores();if(!L.length||!PULSO()||!canEmbed())return;const u=k=>[...new Set(L.map(c=>c[k]).filter(Boolean))],tw=u('twitch'),yt=u('youtube'),kk=u('kick'),q=[];if(tw.length)q.push('tw='+encodeURIComponent(tw.join(',')));if(yt.length)q.push('yt='+encodeURIComponent(yt.join(',')));if(kk.length)q.push('kk='+encodeURIComponent(kk.join(',')));if(!q.length)return;
+  const j=await pj('/p?'+q.join('&'));if(!j||!j.disponible)return;CRE_INFO=j;CIV++;CKEY='';renderCreators()}
 async function pulsoTwitch(){const logins=[clubCanal().toLowerCase(),...creadores().map(c=>c.twitch).filter(Boolean)],j=await pj('/t?l='+encodeURIComponent([...new Set(logins)].join(',')));
   if(!j||!j.disponible)return;PULSO_OK=true;CRE_LIVE=new Set(j.live);setAuto(CRE_LIVE.has(clubCanal().toLowerCase()));CKEY='';renderCreators();renderTv();renderLive()}
 function renderCreators(){const L=creadores(),m=$('media');if(!m)return;if(!canEmbed()&&!CRE_LIVE.size&&L.length>1)CRE_LIVE=new Set([L[1].twitch]);
-  const lk=L.map(c=>c.twitch).join();if(lk!==LKEY){LKEY=lk;if(PULSO())setTimeout(pulsoTwitch,50)}
-  const key=JSON.stringify(L)+[...CRE_LIVE].join();if(key===CKEY)return;CKEY=key;
+  const lk=L.map(c=>[c.twitch,c.youtube,c.kick].join()).join('|');if(lk!==LKEY){LKEY=lk;if(PULSO()){setTimeout(pulsoTwitch,50);setTimeout(pulsoInfo,80)}}
+  const key=JSON.stringify(L)+[...CRE_LIVE].join()+CIV;if(key===CKEY)return;CKEY=key;
   m.classList.toggle('solo',!L.length);$('trcr').hidden=!L.length;$('ncr').textContent=L.length;
   $('cr').replaceChildren(...L.map((c,i)=>{const on=c.twitch&&CRE_LIVE.has(c.twitch),a=el('a','cc'+(on?' on':''));a.href=c.twitch?'https://www.twitch.tv/'+c.twitch:'#';if(c.twitch){a.target='_blank';a.rel='noopener'}
-    const av=el('span','av',c.avatar?'':c.nombre.split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase());if(c.avatar)av.style.backgroundImage='url("'+c.avatar+'")';
+    const ci=creInfo(c),img=c.avatar||ci.av,av=el('span','av',img?'':c.nombre.split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase());if(img)av.style.backgroundImage='url("'+img+'")';const seg=ci.seg!=null?fmtSeg(ci.seg):c.seguidores;
     const pf=el('div','pf');c.plataformas.forEach(x=>pf.append(el('span','',x)));
-    a.append(av,el('span','lv','En directo'),el('small','',String(i+1).padStart(2,'0')+' / '+c.plataformas[0]),el('h4','',c.nombre),...(c.seguidores?[el('p','',c.seguidores+' seguidores')]:[el('p','',' ')]),pf);return a}));
+    a.append(av,el('span','lv','En directo'),el('small','',String(i+1).padStart(2,'0')+' / '+c.plataformas[0]),el('h4','',c.nombre),...(seg?[el('p','',seg+' seguidores')]:[el('p','',' ')]),pf);return a}));
   const n=L.filter(c=>c.twitch&&CRE_LIVE.has(c.twitch)).length,s=$('crsub');s.replaceChildren(el('span','',L.length===1?'1 creador afiliado a Banana Hooligans':L.length+' creadores afiliados a Banana Hooligans'));if(n)s.append(' · ',el('em','',n+' en directo'))}
 /* radar */
 const RAD={cx:300,cy:300,R:250,DM:1000,lat:41.65,lon:-.88},TIERS=[[1000,[300,600,1000]],[3500,[500,1500,3500]],[9000,[600,2000,6000]]];
@@ -966,7 +971,7 @@ function renderLive(){const p=getP(),man=p.estado==='directo',on=isLive(),tw=(CL
 function renderAll(){sendVisita();renderMatch();renderResultados();renderTray();renderCifras();renderTv();syncDiscord();renderChip();renderLive();renderCreators();renderNews();renderPlayers()}
 async function loadEstado(){try{const r=await fetch('estado.json',{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&typeof j==='object'){ESTADO=j}}}catch(_){}renderAll()}
 if(DOCS[location.hash.slice(1)])abrirDoc(location.hash.slice(1),true);if(CONSENT)aplicarConsent();else ckVista('inicio');
-renderAll();loadEstado();setInterval(loadEstado,60000);loadRadar();setInterval(loadRadar,120000);setTimeout(pulsoTwitch,1200);setInterval(pulsoTwitch,60000);setInterval(renderMatch,1000);
+renderAll();loadEstado();setInterval(loadEstado,60000);loadRadar();setInterval(loadRadar,120000);setTimeout(pulsoTwitch,1200);setInterval(pulsoTwitch,60000);setInterval(pulsoInfo,1800000);setInterval(renderMatch,1000);
 /* fondo del partido, solo si el archivo existe */
 {const i=new Image();i.onload=()=>$('partido').style.setProperty('--fondo','url("'+CLUB.fondoPartido+'")');i.src=CLUB.fondoPartido}
 
